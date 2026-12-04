@@ -1,9 +1,9 @@
-import itertools
-
-def validate_permutation(permutation, barcode):
+def validate_permutation(perm_length, barcode):
+    validator = [ '?' ] * perm_length
     for i in range(len(barcode)):
-        j = i % len(permutation)
-        if barcode[i] != "?" and barcode[i] != permutation[j]:
+        if validator[i % perm_length] == '?':
+            validator[i % perm_length] = barcode[i]
+        elif barcode[i] != '?' and validator[i % perm_length] != barcode[i]:
             return False
     return True
 
@@ -12,9 +12,8 @@ def get_shortest_permutation(barcode):
     if len(chars) == 0: return 1
 
     for i in range(1, len(barcode) + 1):
-        for p in itertools.product(chars, repeat=i):
-            if validate_permutation(p, barcode):
-                return len(p)
+        if validate_permutation(i, barcode):
+            return i
     return 0
 
 def part_1():
@@ -33,4 +32,4 @@ def part_2():
     print('total instructions (single barcode)', get_shortest_permutation(barcode))
 
 part_1()
-# part_2()
+part_2()
