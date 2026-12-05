@@ -1,5 +1,5 @@
-import itertools
 import collections
+
 
 def multiply_function(multiplier: int):
     return lambda num: (num * multiplier) if (num * multiplier) < 10000 else num
@@ -19,46 +19,50 @@ def replace_function(old, new):
 def append_function(digit):
     return lambda num: int(str(num) + digit) if int(str(num) + digit) < 10000 else num
 
-button_map = {}
+operations = set()
 with open('input.txt', 'r') as f:
     for button in f.readline().strip().split(' '):
         button = button.strip('[]')
         if button.startswith('*'):
-            button_map[button] = multiply_function(int(button[1:]))
+            operations.add(multiply_function(int(button[1:])))
         elif button.startswith('/'):
-            button_map[button] = divide_function(int(button[1:]))
+            operations.add(divide_function(int(button[1:])))
         elif button == 'bksp':
-            button_map[button] = backspace_function()
+            operations.add(backspace_function())
         elif button == 'oct':
-            button_map[button] = octal_function()
+            operations.add(octal_function())
         elif button.find('->') > 0:
-            button_map[button] = replace_function(button[0], button[3:])
+            operations.add(replace_function(button[0], button[3:]))
         else:
-            button_map[button] = append_function(button)
+            operations.add(append_function(button))
 
 def part1():
-    results = set()
-    for sequence in itertools.product(button_map.keys(), repeat=3):
-        res = 0
-        for button in sequence:
-            res = button_map[button](res)
-        results.add(res)
-    print(sum(results))
+    queue = collections.deque()
+    visited = set()
+
+    queue.append((0,0))
+    visited.add(0)
+    while queue:
+        num, length = queue.popleft()
+        if length == 3:
+            continue
+        for op in operations:
+            res = op(num)
+            if res not in visited:
+                visited.add(res)
+                queue.append((res, length + 1))
+    print(sum(visited))
 
 def part2():
     queue = collections.deque()
     visited = set()
-
-    for function in button_map.values():
-        visited.add(function(0))
-
-    for v in visited:
-        queue.append(v)
+    queue.append(0)
+    visited.add(0)
 
     while queue:
         num = queue.popleft()
-        for function in button_map.values():
-            res = function(num)
+        for op in operations:
+            res = op(num)
             if res not in visited:
                 visited.add(res)
                 queue.append(res)
