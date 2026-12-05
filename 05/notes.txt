@@ -1,0 +1,5 @@
+- when we visit a path (a, b, c) we can hash it so that if we visit a path (a, b, c, d), we can just perform operation d against the precomputed result of (a,b,c).
+- some operations cancel each other out like [9] or [2] and [bksp]
+- due to the 4 digit limit, the number of theoretically possible path results is 10000 (0-9999), but the number of unique paths becomes > 10000 at length = 5. so instead of hashing the paths, hash the results.
+- if all instructions have been tried against a number with no change, that number can be described as "explored" and we don't need to do any more operations on it
+- THIS IS NOW A GRAPH TRAVERSAL PROBLEM

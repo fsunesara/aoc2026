@@ -1,4 +1,5 @@
 import itertools
+import collections
 
 def multiply_function(multiplier: int):
     return lambda num: (num * multiplier) if (num * multiplier) < 10000 else num
@@ -45,20 +46,23 @@ def part1():
     print(sum(results))
 
 def part2():
-    results = {}
-    for i in range(1, len(button_map) + 1):
-        print('generating', i)
-        for sequence in itertools.product(button_map.keys(), repeat=i):
-            existing = results.get(sequence[:-1])
-            if existing is not None:
-                results[sequence] = button_map[sequence[-1]](existing)
-                continue
-            res = 0
-            for button in sequence:
-                res = button_map[button](res)
-            results[sequence] = res
-        print('evaluated', i)
-    print(sum(results))
+    queue = collections.deque()
+    visited = set()
+
+    for function in button_map.values():
+        visited.add(function(0))
+
+    for v in visited:
+        queue.append(v)
+
+    while queue:
+        num = queue.popleft()
+        for function in button_map.values():
+            res = function(num)
+            if res not in visited:
+                visited.add(res)
+                queue.append(res)
+    print(sum(visited))
 
 part1()
-# part2()
+part2()
