@@ -1,0 +1,23 @@
+barcode o??v???y
+for p=1 00000000
+for p=2 01010101
+for p=3 01201201
+for p=4 01230123
+for p=5 01234012
+at p = 5,
+every 0 is o or ? (no conflicts)
+every 1 is ? (no conflicts)
+every 2 is y or ? (no conflicts)
+every 3 is v (no conflicts)
+every 4 is ? (no conflicts)
+
+barcode ??bg?v??
+for p=1 00000000
+for p=2 01010101
+for p=3 01201201
+for p=4 01230123
+at p = 4,
+every 0 is ? (i.e no conflicts)
+every 1 is ? or v (no conflicts)
+every 2 is b or ? (no conflicts)
+every 3 is g or ? (no conflicts)
