@@ -1,0 +1,3 @@
+- a light id (node) in the grid is a corner if it has 2 neighbors
+- the middle of the grid can be defined as the point where the taxicab distances from the point to all four corners are the same
+- in the example, the midpoint is id=6 because the taxicab distances from there to the corners equals 2 for all corners
