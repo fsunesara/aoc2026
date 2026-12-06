@@ -1,3 +1,8 @@
 - a light id (node) in the grid is a corner if it has 2 neighbors
 - the middle of the grid can be defined as the point where the taxicab distances from the point to all four corners are the same
 - in the example, the midpoint is id=6 because the taxicab distances from there to the corners equals 2 for all corners
+- a node is an edge if it has 3 neighbors
+- the nodes in a path between a node and its nearest edge will be colinear (but how would we know if they are horizontally or vertically colinear?)
+- the midpoint has 4 nearest edges that are the same distance from the midpoint
+- points 1 and 3 share the same nearest corner (315), meaning they are in the same quadrant relative to the midpoint. 2 has a different nearest corner, so a path between 1/3 and 2 must cross a point that is on an axis going through the midpoint
+- neither of the 3 coordinated points have multiple corners that are the same distance, meaning they are not vertically/horizontally the midpoint
