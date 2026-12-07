@@ -1,0 +1,4 @@
+- we can construct a directed graph based on which other locations, if any, each location depends on to determine its own location
+- a location on the graph with no outgoing edges would not depend on any other location
+- locations can have multiple instructions associated with them (HGQR has 2)
+- aside from the instructions with exact coordinates, some instructions can lead to circular dependencies. for example, an instruction that says that XYZ is positioned relative to ABC can also be used to describe ABC as positioned relative to XYZ
