@@ -1,0 +1,8 @@
+- in the example, the password is present in the extended seed in reversed order at step 8 (same length as the password) and the last letter that ^ points to is the last letter of the password.
+- turns out, the above information was not super useful. however, a hint from reddit (https://old.reddit.com/r/adventofcode/comments/1yftwup/2026_day_8_part_2_a_request_for_a_hint/19tt7v7nfmjxf/) stated that it helps to identify what step each letter is created at. from there, i was able to visualize the problem as a triangle, identify a pattern, and come up with an equation for finding where each letter is copied from (see scratchpad image)
+- index that number is copied from at n = triangle row of n - 1 + distance from smallest triangle number that is >= n
+    - note that n has to be shifted by -(len(seed)+1) since the characters in the seed are not part of the triangle
+    - so in the below example, 19 in the above drawing would actually correspond to 15 since 15 is the 5th triangle number
+    - 19 - len(seed) + 1 = 15
+    - e.g. copied_from(19) = 5 - 1 + 0 = 4
+    - copied_from(12) = 4 - 1 + 2 = 5
