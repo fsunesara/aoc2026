@@ -33,7 +33,7 @@ def get_distances_from(i, j, region):
     return distances_from
 
 
-def bfs(starts: list[tuple[int, int]], region, df):
+def get_shortest_path(starts: list[tuple[int, int]], region, df):
     fp = max(df[(r, c)] for r, c in starts)
     heap = [(fp, 0, starts)]
     visited = {tuple(starts)}
@@ -73,7 +73,7 @@ for r, region in enumerate(regions):
     for i in range(len(region)):
         for j in range(len(region[i])):
             if region[i][j] == "@":
-                path_len_sums += bfs([(i, j)], region, distances_from[r])
+                path_len_sums += get_shortest_path([(i, j)], region, distances_from[r])
     total_prod *= path_len_sums
 
 print("part 1", total_prod)
@@ -86,6 +86,6 @@ for r, region in enumerate(regions):
         for j in range(len(region[i])):
             if region[i][j] == "@":
                starts.append((i,j))
-    path_len = bfs(starts, region, distances_from[r])
+    path_len = get_shortest_path(starts, region, distances_from[r])
     total_prod *= path_len
 print("part 2", total_prod)
